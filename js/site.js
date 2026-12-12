@@ -19,8 +19,20 @@ const EVENTS = [
     blurb: "Weekly gathering. Bring a friend.", sample: true }
 ];
 
-// The Google Form students fill out to join
-const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfxC-ny3ART83Fh4r_yFZQgh28_YlQhhyGRiBJ5DKxPGSWtvg/viewform";
+// ---- Sign-up form settings ----------------------------------
+// The on-page form sends answers to this Google Form, which saves them
+// in the linked Google Sheet. "formResponse" is Google's submit address.
+const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfxC-ny3ART83Fh4r_yFZQgh28_YlQhhyGRiBJ5DKxPGSWtvg/formResponse";
+
+// Each Google Form question has a hidden id ("entry.NUMBER").
+// If you add or rebuild a question in Google Forms, its id changes: update it here.
+const ENTRY = {
+  name:     "entry.1757582769",
+  email:    "entry.827564335",
+  major:    "entry.221154279",
+  year:     "entry.1366565877",
+  interest: "entry.2141476371"
+};
 
 // ---- 2. Helpers -----------------------------------------------
 
@@ -78,12 +90,52 @@ function renderEvents() {
   });
 }
 
-// Point every [data-form-link] at the Google Form, opening in a new tab
-function wireFormLinks() {
-  document.querySelectorAll("[data-form-link]").forEach(a => {
-    a.href = FORM_URL;
-    a.target = "_blank";      // open the form in a new tab
-    a.rel = "noopener";       // security: the new tab can't control this page
+// Send the on-page sign-up form to Google Forms without leaving the site
+function wireSignupForm() {
+  const form = document.getElementById("signup-form");
+  if (!form) return;                       // only the Get involved page has it
+  const msg = document.getElementById("f-msg");
+  const btn = document.getElementById("f-submit");
+
+  function show(text, isError) {
+    msg.textContent = text;
+    msg.className = "form-msg" + (isError ? " error" : "");
+    msg.hidden = false;
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();                // stop the browser's normal page reload
+
+    const name = document.getElementById("f-name").value.trim();
+    const email = document.getElementById("f-email").value.trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
+      show("Please add your name and a valid email.", true);
+      return;
+    }
+
+    // Build the data exactly the way Google Forms expects it
+    const data = new URLSearchParams();
+    data.append(ENTRY.name, name);
+    data.append(ENTRY.email, email);
+    data.append(ENTRY.major, document.getElementById("f-major").value.trim());
+    if (document.getElementById("f-year").value) data.append(ENTRY.year, document.getElementById("f-year").value);
+    form.querySelectorAll('input[name="interest"]:checked')
+        .forEach(box => data.append(ENTRY.interest, box.value));   // one line per ticked box
+
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    try {
+      // "no-cors": Google doesn't let other sites read its reply, so we can
+      // send but not confirm. A network failure still throws and is caught.
+      await fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body: data });
+      form.reset();
+      show(`Thanks, ${name.split(" ")[0]}! You're on the list. We'll email you at ${email}.`, false);
+      btn.textContent = "Sign me up";
+    } catch (err) {
+      show("Couldn't send. Check your connection and try again, or email poa9@njit.edu.", true);
+      btn.textContent = "Try again";
+    }
+    btn.disabled = false;
   });
 }
 
@@ -104,6 +156,6 @@ function setYear() {
 }
 
 renderEvents();
-wireFormLinks();
+wireSignupForm();
 wireMenu();
 setYear();

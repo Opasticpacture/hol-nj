@@ -39,17 +39,55 @@
 
   <section class="band">
     <div class="wrap grid2">
-      <div class="panel">
+      <div class="panel" id="signup">
         <h2>Join the chapter</h2>
+        <!-- Answers are sent to the chapter's Google Form in the background (see js/site.js). -->
+        <form id="signup-form" novalidate>
+          <label for="f-name">Full name *</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+
+          <label for="f-email">NJIT email *</label>
+          <input id="f-email" name="email" type="email" placeholder="ucid@njit.edu" autocomplete="email" required>
+
+          <div class="row2">
+            <div>
+              <label for="f-major">Major</label>
+              <input id="f-major" name="major">
+            </div>
+            <div>
+              <label for="f-year">Year</label>
+              <select id="f-year" name="year">
+                <option value="">Choose</option>
+                <option>First year</option><option>Sophomore</option><option>Junior</option>
+                <option>Senior</option><option>Grad student</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>I'm interested in</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="interest" value="Worship"> Worship</label>
+              <label><input type="checkbox" name="interest" value="Bible study"> Bible study</label>
+              <label><input type="checkbox" name="interest" value="Prayer"> Prayer</label>
+              <label><input type="checkbox" name="interest" value="Serving &amp; outreach"> Serving &amp; outreach</label>
+              <label><input type="checkbox" name="interest" value="Leadership team"> Leadership team</label>
+              <label><input type="checkbox" name="interest" value="Making friends"> Making friends</label>
+            </div>
+          </fieldset>
+
+          <button class="btn" type="submit" id="f-submit">Sign me up</button>
+          <p class="form-msg" id="f-msg" role="status" hidden></p>
+          <p class="note">Only chapter leaders see what you send.</p>
+        </form>
+      </div>
+      <div>
+        <h2>What happens next</h2>
         <ol class="steps">
-          <li><b>Fill out the form</b><span>Name, NJIT email, major, year, and what you're interested in.</span></li>
+          <li><b>Sign up</b><span>Takes about a minute.</span></li>
           <li><b>We reach out</b><span>Expect an email from a chapter leader within a few days.</span></li>
           <li><b>Come through</b><span>Show up to any gathering. Bring a friend.</span></li>
         </ol>
-        <a class="btn" data-form-link target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfxC-ny3ART83Fh4r_yFZQgh28_YlQhhyGRiBJ5DKxPGSWtvg/viewform">Open the interest form</a>
-        <p class="note" style="margin-top:12px">Opens Google Forms. Only chapter leaders see responses.</p>
-      </div>
-      <div>
         <h2>Questions</h2>
         <details><summary>Do I have to be a Christian to come?</summary><p>No. Curious, skeptical, new to faith or growing in it, you're welcome.</p></details>
         <details><summary>Does it cost anything?</summary><p>No. Gatherings are free.</p></details>
@@ -68,6 +106,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>

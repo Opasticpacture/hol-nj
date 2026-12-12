@@ -159,3 +159,28 @@ details p { margin: 10px 0 0; color: var(--soft); }
   .glow { animation: glow 4s ease-in-out infinite alternate; }
   @keyframes glow { from { opacity: .75; } to { opacity: 1; } }
 }
+
+/* 15. Sign-up form */
+form label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+form input, form select {
+  width: 100%; font: 16px Figtree, sans-serif; padding: 11px 12px;
+  border: 1.5px solid var(--line); border-radius: 12px;
+  background: var(--bg); color: var(--ink);
+}
+form input:focus, form select:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+fieldset { border: 0; padding: 0; margin: 14px 0 20px; }
+legend { font-weight: 600; font-size: 15px; margin-bottom: 8px; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0;
+  font-weight: 500; border: 1.5px solid var(--line); border-radius: 999px;
+  padding: 8px 14px; cursor: pointer; min-height: 42px;
+}
+.chips input { width: auto; accent-color: var(--wine); }
+.chips label:has(input:checked) { border-color: var(--wine); background: color-mix(in srgb, var(--wine) 10%, transparent); }
+.btn[disabled] { opacity: .6; cursor: default; }
+.form-msg { font-weight: 600; color: #2e7d4f; margin: 14px 0 0; }
+.form-msg.error { color: #c0392b; }
+@media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+#signup { scroll-margin-top: 80px; }  /* keep the form heading clear of the sticky header */
