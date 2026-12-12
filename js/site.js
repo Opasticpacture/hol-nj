@@ -1,5 +1,5 @@
 /* ============================================================
-   House of Latria NJIT — shared script
+   House of Latria NJ — shared script
    1. EVENTS: the one list of gatherings. Edit it here and both
       the home page and the Events page update.
    2. Small helpers that draw the event lists and open the

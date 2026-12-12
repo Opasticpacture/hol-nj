@@ -1,4 +1,4 @@
-# House of Latria — NJIT chapter website
+# House of Latria NJ (HOL NJ) — chapter website
 
 A static website (HTML, CSS and a little JavaScript, no server or database) hosted free on GitHub Pages.
 
