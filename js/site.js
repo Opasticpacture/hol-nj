@@ -78,9 +78,13 @@ function renderEvents() {
   });
 }
 
-// Point every [data-form-link] at the Google Form
+// Point every [data-form-link] at the Google Form, opening in a new tab
 function wireFormLinks() {
-  document.querySelectorAll("[data-form-link]").forEach(a => { a.href = FORM_URL; });
+  document.querySelectorAll("[data-form-link]").forEach(a => {
+    a.href = FORM_URL;
+    a.target = "_blank";      // open the form in a new tab
+    a.rel = "noopener";       // security: the new tab can't control this page
+  });
 }
 
 // Mobile menu: the ☰ button shows/hides the nav on small screens
