@@ -1,0 +1,161 @@
+/* ============================================================
+   House of Latria NJIT — shared stylesheet
+   Every page links this one file, so a change here changes the
+   whole site. Colors live in variables (--name) at the top.
+   ============================================================ */
+
+/* 1. Color tokens: light mode by default, dark mode below */
+:root {
+  --bg: #fff8f1;      /* page background (warm off-white) */
+  --hero: #f7c79c;    /* apricot band */
+  --ink: #3d1220;     /* main text (deep wine) */
+  --soft: #7a4a52;    /* secondary text */
+  --wine: #6b1d33;    /* buttons, links */
+  --gold: #f2a83b;    /* accent / focus ring */
+  --panel: #ffffff;   /* cards */
+  --line: #efd9c8;    /* borders */
+  --on-wine: #fff3ea; /* text on wine background */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1014; --hero: #3a1722; --ink: #fbe9dc; --soft: #d8b4ad;
+    --wine: #f2a3b1; --panel: #2a171d; --line: #4a2a33; --on-wine: #fff3ea;
+  }
+}
+
+/* 2. Base */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 Figtree, system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 .4em;
+}
+h1 { font-size: clamp(38px, 6vw, 62px); }
+h2 { font-size: clamp(28px, 3.4vw, 38px); }
+h3 { font-size: 22px; }
+p { margin: 0 0 1em; }
+a { color: var(--wine); }
+img { max-width: 100%; }
+
+/* 3. Layout helpers */
+.band {
+  padding-block: clamp(32px, 5vw, 64px);
+  padding-inline: max(5vw, 16px);
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.sub { color: var(--soft); }
+.note { font-size: 14px; color: var(--soft); }
+
+/* 4. Header + navigation */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding-inline: max(5vw, 16px);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.logo { font: 400 22px "DM Serif Display", serif; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a {
+  padding: 8px 14px; border-radius: 999px; text-decoration: none;
+  color: var(--ink); font-weight: 600; font-size: 15px;
+}
+.nav a:hover { background: var(--hero); }
+.nav a[aria-current="page"] { background: var(--wine); color: var(--bg); }
+.menu-btn { display: none; }
+
+/* 5. Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 22px; border-radius: 999px;
+  border: 2px solid var(--wine); background: var(--wine); color: var(--bg);
+  font: 600 16px Figtree, sans-serif; text-decoration: none; cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--wine); }
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible, .nav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* 6. Hero (top band on the home page) */
+.hero { background: var(--hero); padding-bottom: 0; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: end; }
+.hero .copy { padding-bottom: 48px; }
+.hero p { font-size: 18px; max-width: 30em; }
+.house { display: block; width: 100%; height: auto; }
+
+/* 7. Page title band on inner pages */
+.page-title { background: var(--hero); }
+.page-title p { font-size: 18px; max-width: 36em; margin: 0; }
+
+/* 8. Cards and panels */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 2.5vw, 28px); }
+
+/* 9. Event list */
+.ev { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+.ev:last-child { border-bottom: 1px solid var(--line); }
+.date { width: 64px; text-align: center; border-radius: 14px; background: var(--hero); padding: 8px 0; line-height: 1.1; }
+.date b { display: block; font: 400 28px "DM Serif Display", serif; }
+.date span { font-size: 13px; font-weight: 600; }
+.ev h3 { margin: 0; }
+.meta { font-size: 15px; color: var(--soft); }
+.empty { padding: 22px; border: 1.5px dashed var(--line); border-radius: 16px; color: var(--soft); }
+
+/* 10. Numbered steps */
+.steps { list-style: none; padding: 0; margin: 8px 0 22px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.steps li::before {
+  content: counter(s); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--hero); display: grid; place-items: center; font: 400 20px "DM Serif Display", serif;
+}
+.steps span { color: var(--soft); font-size: 15px; }
+
+/* 11. FAQ (uses <details>, no JavaScript needed) */
+details { border-top: 1px solid var(--line); padding: 14px 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+details p { margin: 10px 0 0; color: var(--soft); }
+
+/* 12. Wine band + footer */
+.wine { background: #6b1d33; color: var(--on-wine); }
+.wine h2, .wine h3 { color: var(--on-wine); }
+.wine h3 { color: var(--gold); }
+.wine p { color: #fbe3d6; }
+.wine a { color: var(--on-wine); }
+.wine .btn { background: var(--gold); border-color: var(--gold); color: #3d1220; }
+.site-footer { font-size: 14px; color: var(--soft); border-top: 1px solid var(--line); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+/* 13. Phones and narrow windows */
+@media (max-width: 860px) {
+  .hero .wrap, .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .hero .copy { padding-bottom: 0; }
+}
+@media (max-width: 640px) {
+  .menu-btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+    border: 1.5px solid var(--line); border-radius: 999px; background: var(--panel);
+    color: var(--ink); font: 600 15px Figtree, sans-serif; cursor: pointer;
+  }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 64px; flex-direction: column;
+         background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px max(5vw, 16px) 16px; }
+  .nav.open { display: flex; }
+}
+
+/* 14. Gentle glow on the house windows (off if the visitor prefers less motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .glow { animation: glow 4s ease-in-out infinite alternate; }
+  @keyframes glow { from { opacity: .75; } to { opacity: 1; } }
+}
